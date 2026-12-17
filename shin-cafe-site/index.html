@@ -22,13 +22,17 @@
   document.documentElement.setAttribute('lang', l);
 })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Shin Cafe","url":"https://shin.fi/","image":"https://shin.fi/img/hero.jpg","telephone":"+358503054957","email":"hello@shincafe.net","servesCuisine":["Soufflé pancakes","Coffee","Gelato"],"acceptsReservations":true,"address":{"@type":"PostalAddress","streetAddress":"Hermannin rantatie 25A","postalCode":"00580","addressLocality":"Helsinki","addressCountry":"FI"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:30","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"12:00","closes":"20:00"}],"sameAs":["https://www.instagram.com/shincafehelsinki/","https://www.facebook.com/61584552097683/"]}
 </script>
 <style>
+/* Fonts are served from this site (no Google Fonts requests). Fredoka and Nunito, SIL Open Font License, see fonts/. */
+@font-face { font-family: "Fredoka"; font-style: normal; font-display: swap; font-weight: 300 700; src: url("fonts/fredoka-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Fredoka"; font-style: normal; font-display: swap; font-weight: 300 700; src: url("fonts/fredoka-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Nunito"; font-style: normal; font-display: swap; font-weight: 200 1000; src: url("fonts/nunito-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Nunito"; font-style: normal; font-display: swap; font-weight: 200 1000; src: url("fonts/nunito-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 :root {
   /* Layout: one long column on a dark, UV-lit page. Janne Parviainen's glowing light art sits behind the content
      (a fixed layer down the sides, the mural behind the hero, a full band in "Good to know"); content sits on dark glass cards. */
@@ -217,6 +221,16 @@ section.book { padding-top: 0; }
 .book .sec-head h2 { text-shadow: var(--glow-pink); }
 .widget-box { background: #FBF8FF; color: #2A1A40; border-radius: var(--radius); padding: clamp(10px, 2vw, 20px); min-height: 160px; box-shadow: 0 0 0 1px rgba(255, 95, 180, .5), 0 0 40px rgba(255, 95, 180, .3); }
 .widget-box iframe { border-radius: 12px; }
+.gift-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 52px); align-items: start; }
+.gift-intro { position: sticky; top: 96px; }
+.gift-logo { width: 180px; margin-bottom: 18px; filter: drop-shadow(0 0 22px rgba(255, 95, 180, .45)); }
+.gift h2 { font-size: clamp(2.2rem, 4.5vw, 3.2rem); margin-bottom: 14px; text-shadow: var(--glow-pink); }
+.gift-intro p { margin: 0 0 14px; color: var(--soft); max-width: 40ch; }
+.gift-open a { color: var(--ink); font-weight: 700; }
+.gift-box { padding: 0; overflow: hidden; }
+/* the form is cropped by 64px at the top: that strip only holds the payment provider's account logo */
+.gift-crop { overflow: hidden; border-radius: var(--radius); }
+.gift-crop iframe { display: block; width: 100%; border: 0; height: 1420px; margin-top: -64px; }
 .widget-wait { margin: 0; padding: 40px 16px; text-align: center; color: #5B4A7C; font-weight: 600; }
 .widget-box:has(iframe) .widget-wait { display: none; }
 
@@ -252,6 +266,35 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28
 footer img { width: 64px; }
 footer .social { display: flex; gap: 16px; }
 footer .pay-btn { margin-left: auto; }
+footer .legal { display: flex; gap: 16px; flex-basis: 100%; justify-content: flex-end; font-size: .9rem; }
+footer .legal a { color: var(--muted); }
+.form-note { margin: 12px 0 0; color: var(--muted); font-size: .95rem; }
+.form-note a { color: var(--ink); }
+.doc-wrap { width: min(860px, 100% - 32px); margin-inline: auto; padding: clamp(36px, 6vw, 72px) 0 0; }
+.doc { background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 4.5vw, 52px); }
+.doc h1 { font-size: clamp(2.3rem, 5.5vw, 3.4rem); text-shadow: var(--glow-pink); margin-bottom: 6px; }
+.doc .updated { color: var(--muted); font-weight: 700; margin: 0 0 18px; }
+.doc .intro { font-size: 1.12rem; color: var(--soft); }
+.doc h2 { font-size: clamp(1.45rem, 2.8vw, 1.9rem); margin: 40px 0 12px; scroll-margin-top: 90px; }
+.doc h3 { font-size: 1.18rem; margin: 24px 0 8px; color: var(--cyan); scroll-margin-top: 90px; }
+.doc p, .doc li { color: var(--soft); max-width: 70ch; }
+.doc p { margin: 0 0 12px; }
+.doc ul { margin: 0 0 12px; padding-left: 1.2em; }
+.doc li { margin: 6px 0; }
+.doc a { color: var(--cyan); }
+.doc .basis { color: var(--muted); font-size: .96rem; }
+.doc .toc { list-style: none; padding: 0; margin: 18px 0 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+.doc .toc a { display: inline-block; color: var(--ink); text-decoration: none; font-weight: 700; font-size: .93rem; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(17, 7, 31, .35); }
+.doc .toc a:hover { border-color: var(--pink); }
+.doc .controller { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin: 0 0 14px; }
+.doc .controller dt { color: var(--muted); font-weight: 700; }
+.doc .controller dd { margin: 0; font-weight: 700; color: var(--ink); }
+.doc .ret { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+.doc .ret th, .doc .ret td { text-align: left; vertical-align: top; padding: 11px 12px 11px 0; border-top: 1px dashed var(--line); }
+.doc .ret th { color: var(--ink); font-weight: 700; width: 38%; }
+.doc .ret td { color: var(--soft); }
+.doc .back { margin-top: 32px; }
+@media (max-width: 600px) { .doc .ret th, .doc .ret td { display: block; width: auto; padding-right: 0; } .doc .ret td { border-top: 0; padding-top: 0; } }
 footer a { color: var(--ink); font-weight: 700; }
 
 @media (max-width: 880px) {
@@ -265,6 +308,10 @@ footer a { color: var(--ink); font-weight: 700; }
   .fresh .wrap { grid-template-columns: 1fr; }
   .fresh img { aspect-ratio: 4 / 3; }
   .art-grid { grid-template-columns: 1fr; }
+  .gift-layout { grid-template-columns: 1fr; }
+  .gift-intro { position: static; }
+  .gift-logo { width: 130px; }
+  .gift-crop iframe { height: 1560px; }
   .art-grid .tall { grid-row: auto; aspect-ratio: 4 / 5; }
   .bg-art .a1 { width: 90vw; height: 120vw; right: -45vw; }
   .bg-art .a2 { width: 80vw; height: 120vw; left: -45vw; }
@@ -285,10 +332,11 @@ footer a { color: var(--ink); font-weight: 700; }
 <div class="bg-art" aria-hidden="true"><span class="a a1"></span><span class="a a2"></span></div>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="img/logo.png" alt="Shin Cafe" width="320" height="264"><span>Shin Cafe</span></a>
+    <a class="brand" href="#top"><img src="img/logo.png" alt="Shin Cafe" width="480" height="398"><span>Shin Cafe</span></a>
     <nav aria-label="Main">
       <a href="#menu">Menu</a>
       <a href="#book"><span class="fi" lang="fi">Varaa pöytä</span><span class="en" lang="en">Book a table</span></a>
+      <a href="#gift-cards"><span class="fi" lang="fi">Lahjakortit</span><span class="en" lang="en">Gift cards</span></a>
       <a href="#visit"><span class="fi" lang="fi">Löydä meidät</span><span class="en" lang="en">Find us</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Kieli / Language">
@@ -597,8 +645,26 @@ footer a { color: var(--ink); font-weight: 700; }
     </div>
     <div class="widget-box" id="reserve-widget">
       <p class="widget-wait"><span class="fi" lang="fi">Varauslomake latautuu. Jos se ei näy, soita 050 305 4957.</span><span class="en" lang="en">The booking form is loading. If it doesn't appear, call 050 305 4957.</span></p>
-      <script async src="https://pos.sciometa.com/widget/reserve.js"
-        data-store="cb84463" data-lang="auto"></script>
+    </div>
+    <p class="form-note"><span class="fi" lang="fi">Käsittelemme varaustietojasi <a href="privacy.html#booking">tietosuojaselosteemme</a> mukaisesti.</span><span class="en" lang="en">We handle your booking details as described in our <a href="privacy.html#booking">privacy policy</a>.</span></p>
+  </div>
+</section>
+
+<section class="block gift" id="gift-cards" aria-labelledby="gift-h">
+  <div class="wrap gift-layout">
+    <div class="gift-intro">
+      <img class="gift-logo" src="img/logo.png" alt="Shin Cafe" width="480" height="398" loading="lazy">
+      <h2 id="gift-h"><span class="fi" lang="fi">Lahjakortit</span><span class="en" lang="en">Gift cards</span></h2>
+      <p><span class="fi" lang="fi">Osta Shin Café -lahjakortti verkosta. Lähetämme sen sähköpostilla sinulle tai suoraan lahjan saajalle, ja sen voi lisätä Apple- tai Google Walletiin.</span><span class="en" lang="en">Buy a Shin Café gift card online. We email it to you or straight to the person you’re giving it to, and it can be added to Apple or Google Wallet.</span></p>
+      <p class="gift-open">
+        <a class="fi" lang="fi" href="https://pos.sciometa.com/embed/gift-card/org/shin-finland-oy?lang=fi" target="_blank" rel="noopener">Avaa lahjakorttilomake uuteen välilehteen</a><a class="en" lang="en" href="https://pos.sciometa.com/embed/gift-card/org/shin-finland-oy?lang=en" target="_blank" rel="noopener">Open the gift card form in a new tab</a>
+      </p>
+      <p class="form-note"><span class="fi" lang="fi">Lahjakortin ostotiedot käsitellään <a href="privacy.html#gift">tietosuojaselosteemme</a> mukaisesti.</span><span class="en" lang="en">Gift card purchase details are handled as described in our <a href="privacy.html#gift">privacy policy</a>.</span></p>
+    </div>
+    <div class="widget-box gift-box">
+      <div class="gift-crop">
+        <iframe id="gift-frame" src="https://pos.sciometa.com/embed/gift-card/org/shin-finland-oy?lang=auto" title="Lahjakortti / Gift card" allow="payment" loading="lazy" height="820"></iframe>
+      </div>
     </div>
   </div>
 </section>
@@ -636,11 +702,12 @@ footer a { color: var(--ink); font-weight: 700; }
 
 <footer>
   <div class="wrap">
-    <img src="img/logo.png" alt="" width="320" height="264">
+    <img src="img/logo.png" alt="" width="480" height="398">
     <span>Shin Cafe · Hermannin rantatie 25A, 00580 Helsinki</span>
     <span>© 2026 Shin Cafe</span>
     <a class="pay-btn" href="https://myedenred.fi/affiliate-payment/03131524-e72f-4d2f-87e6-966ec7092009" target="_blank" rel="noreferrer"><span class="sr-only"><span class="fi" lang="fi">Maksa Edenredillä</span><span class="en" lang="en">Pay with Edenred</span></span><svg aria-hidden="true" focusable="false" width="191" height="48" viewBox="0 0 191 48" fill="none" xmlns="http://www.w3.org/2000/svg"> <rect x="1" y="1" width="189" height="46" rx="23" fill="white"/> <path d="M33.3298 18.704H39.4898C41.8738 18.704 42.9938 20.4 42.9938 22.32C42.9938 24.256 41.7778 25.936 39.2658 25.92H37.0098C36.0818 25.92 35.8418 25.488 35.6178 25.12V30H33.3298V18.704ZM35.6178 20.576V23.008C35.6178 23.632 35.9858 24.032 36.9138 24.032H38.7058C39.9538 24.032 40.5138 23.296 40.5138 22.304C40.5138 20.992 39.8258 20.576 38.7698 20.576H35.6178ZM52.7849 25.984V30H50.7049V28.816C50.0009 29.648 48.8969 30.128 47.6809 30.128C45.2489 30.128 43.3769 28.464 43.3769 25.856C43.3769 23.296 45.2809 21.456 48.0649 21.456C50.9769 21.456 52.7849 23.248 52.7849 25.984ZM50.5289 25.808C50.5289 24.32 49.5369 23.296 48.0489 23.296C46.5609 23.296 45.5849 24.416 45.5849 25.808C45.5849 27.264 46.5289 28.32 48.0489 28.32C49.5369 28.32 50.5289 27.296 50.5289 25.808ZM60.6438 32.944H58.1478C58.1478 32.944 59.9558 31.36 60.0358 29.056C59.4278 29.872 58.4678 30.16 57.6038 30.16C55.5398 30.16 54.2918 29.136 54.2918 26.768V21.568H56.4038V26.192C56.4038 27.472 56.8038 28.32 58.1158 28.32C59.6198 28.32 60.0518 27.296 60.0518 26.224V21.568H62.1638V28.8C62.1638 31.328 60.6438 32.944 60.6438 32.944ZM75.4761 28.368H75.4281C74.9801 29.632 73.6361 30.16 72.3881 30.16C70.2761 30.16 68.9481 28.976 68.9481 26.8V21.568H71.0601V26.32C71.0601 27.536 71.5721 28.32 72.7241 28.32C73.8921 28.32 74.4041 27.584 74.4041 26.336V21.568H76.4681V26.336C76.4681 27.584 76.9961 28.32 78.1641 28.32C79.3321 28.32 79.8121 27.504 79.8121 26.32V21.568H81.9241V26.8C81.9241 28.976 80.5961 30.16 78.4841 30.16C77.2361 30.16 75.9401 29.632 75.4761 28.368ZM83.5429 21.568H85.6869V30H83.5429V21.568ZM83.5429 18.704H85.6869V20.4H83.5429V18.704ZM87.2911 25.6V19.6L89.4191 18.752V21.568H91.1311L90.8271 23.216H89.4191V25.664C89.4191 27.696 90.3791 29.104 91.0351 30H88.7151C88.2991 29.312 87.2751 27.952 87.2911 25.6ZM92.0898 18.704H94.2018V22.48C94.8578 21.696 95.7538 21.456 96.6338 21.456C98.7138 21.456 99.9618 22.576 99.9618 24.912V30H97.8498V25.216C97.8498 24.064 97.4178 23.2 96.1218 23.2C95.0818 23.2 94.2018 23.792 94.2018 25.104V30H92.0898V18.704Z" fill="black"/> <path d="M126.787 21.8948C125.859 21.8948 125.269 22.4992 125.086 23.3005H128.39C128.278 22.4158 127.658 21.8948 126.787 21.8948Z" fill="#F72717"/> <path d="M117.958 22.2462C116.776 22.2462 116.031 23.0612 116.031 24.2003C116.031 25.3258 116.79 26.1681 117.958 26.1681C119.125 26.1681 119.912 25.3668 119.912 24.2003C119.912 23.0339 119.124 22.2462 117.958 22.2462Z" fill="#F72717"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M141.801 20.3769C140.027 20.3769 138.646 21.0853 138.42 22.9245C138.404 22.9259 138.431 22.9245 138.415 22.9245C137.857 14.5898 131.282 8 122.807 8C116.109 8 110.375 12.1174 107.99 17.9579H113.669L113.374 19.8696H108.917V21.8948H112.953L112.644 23.7368H108.917V24.9183C108.917 25.6348 109.226 25.9726 109.817 25.9726H113.627L113.318 27.8843H109.099C108.894 27.8843 108.698 27.8651 108.512 27.8323V27.8337C108.512 27.8337 107.782 27.7544 107.33 27.1664L107.328 27.1645C107.307 27.1392 107.131 26.9229 107.044 26.5742C107.032 26.5284 107.026 26.5035 107.02 26.4816L107.02 26.4816C107.014 26.4584 107.009 26.4385 107 26.4006C107.03 26.6385 107.081 26.9585 107.104 27.0761C107.232 27.7434 107.395 28.3082 107.41 28.3478C109.306 35.0703 115.478 40 122.807 40C130.303 40 136.636 34.8433 138.371 27.8856H140.534V23.9774C140.534 22.9231 140.816 22.2476 141.842 22.2476C142.166 22.2476 142.558 22.3461 142.699 22.4158L143.106 20.5314C143.044 20.5238 142.955 20.5094 142.851 20.4923C142.56 20.4449 142.142 20.3769 141.801 20.3769ZM138.37 27.8856H136.22V23.9774C136.22 22.9231 135.812 22.2476 134.772 22.2476C133.731 22.2476 133.324 22.9231 133.324 23.9774V27.8856H131.173V23.4428C131.173 21.3191 132.719 20.3783 134.772 20.3783C136.824 20.3783 138.371 21.3205 138.371 23.4428L138.37 27.8856ZM122.076 23.7655C122.076 26.4512 120.487 28.0251 117.858 28.0251C115.425 28.0251 113.78 26.3937 113.78 24.2003C113.78 21.9085 115.34 20.3755 117.674 20.3755C118.742 20.3755 119.53 20.7967 119.924 21.2193V17.9579H122.075V23.7655H122.076ZM129.272 25.9726C128.722 26.2255 128.137 26.4088 127.504 26.4088C126.505 26.4088 125.353 25.9452 125.142 24.735H130.709C130.765 22.0917 129.415 20.3769 126.716 20.3769C124.326 20.3769 122.765 21.9796 122.765 24.1169C122.765 26.577 124.509 28.0251 126.984 28.0251C127.729 28.0251 128.475 27.9267 129.093 27.6737L129.272 25.9726Z" fill="#F72717"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M142.729 24.1169C142.729 21.9796 144.289 20.3769 146.68 20.3769C149.379 20.3769 150.729 22.0917 150.675 24.735H145.107C145.318 25.9452 146.47 26.4088 147.469 26.4088C148.1 26.4088 148.687 26.2255 149.235 25.9726L149.056 27.6737C148.438 27.9267 147.693 28.0251 146.948 28.0251C144.473 28.0251 142.729 26.577 142.729 24.1169ZM146.749 21.8962C145.822 21.8962 145.231 22.5006 145.048 23.3019H148.352C148.24 22.4158 147.622 21.8962 146.749 21.8962Z" fill="#F72717"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M157.056 21.2193V17.9579H159.208V23.7655C159.208 26.4498 157.619 28.0251 154.99 28.0251C152.557 28.0251 150.912 26.3937 150.912 24.2003C150.912 21.9085 152.472 20.3755 154.806 20.3755C155.874 20.3755 156.662 20.7981 157.056 21.2193ZM153.16 24.2017C153.16 25.3258 153.92 26.1695 155.087 26.1695C156.255 26.1695 157.042 25.3681 157.041 24.2017C157.041 23.0353 156.253 22.2476 155.087 22.2476C153.905 22.2476 153.16 23.0626 153.16 24.2017Z" fill="#F72717"/> <rect x="1" y="1" width="189" height="46" rx="23" stroke="black" stroke-width="2"/> </svg></a>
-    <span class="social"><a href="https://www.instagram.com/shincafehelsinki/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/61584552097683/" target="_blank" rel="noopener">Facebook</a></span>
+    <span class="social"><a href="#gift-cards"><span class="fi" lang="fi">Lahjakortit</span><span class="en" lang="en">Gift cards</span></a><a href="https://www.instagram.com/shincafehelsinki/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/61584552097683/" target="_blank" rel="noopener">Facebook</a></span>
+    <span class="legal"><a href="privacy.html"><span class="fi" lang="fi">Tietosuojaseloste</span><span class="en" lang="en">Privacy policy</span></a><a href="privacy.html#cookies"><span class="fi" lang="fi">Evästeet</span><span class="en" lang="en">Cookies</span></a></span>
   </div>
 </footer>
 
@@ -655,7 +722,8 @@ footer a { color: var(--ink); font-weight: 700; }
     });
     try { localStorage.setItem('shin-lang', l); } catch (err) {}
   }
-  // Reload the booking widget so its language follows the FI/EN switch.
+  // Booking widget: loaded only when the visitor scrolls near it; reloaded so its language follows the FI/EN switch.
+  var widgetLoaded = false;
   function reloadWidget() {
     var box = document.getElementById('reserve-widget');
     if (!box) return;
@@ -666,14 +734,33 @@ footer a { color: var(--ink); font-weight: 700; }
     s.setAttribute('data-store', 'cb84463');
     s.setAttribute('data-lang', 'auto');
     box.appendChild(s);
+    widgetLoaded = true;
+  }
+  function lazyWidget() {
+    var box = document.getElementById('reserve-widget');
+    if (!box) return;
+    if (!('IntersectionObserver' in window)) { reloadWidget(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (en) { return en.isIntersecting; })) { io.disconnect(); if (!widgetLoaded) reloadWidget(); }
+    }, { rootMargin: '600px 0px' });
+    io.observe(box);
+  }
+  function giftLang(l) {
+    var f = document.getElementById('gift-frame');
+    if (!f) return;
+    var want = 'https://pos.sciometa.com/embed/gift-card/org/shin-finland-oy?lang=' + l;
+    if (f.getAttribute('src') !== want) f.setAttribute('src', want);
   }
   setLang(root.getAttribute('data-lang') === 'en' ? 'en' : 'fi');
+  giftLang(root.getAttribute('data-lang'));
+  lazyWidget();
   document.querySelectorAll('.lang button').forEach(function (b) {
     b.addEventListener('click', function () {
       var l = b.getAttribute('data-set');
       if (l === root.getAttribute('data-lang')) return;
       setLang(l);
-      reloadWidget();
+      if (widgetLoaded) reloadWidget();
+      giftLang(l);
     });
   });
 
